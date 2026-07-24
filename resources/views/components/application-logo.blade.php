@@ -1,0 +1,1 @@
+<img src="{{ asset('images/logosk.webp') }}" {{ $attributes }} style="filter: invert(100%);" alt="Logosk Webp" />
