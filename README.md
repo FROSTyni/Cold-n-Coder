@@ -77,7 +77,7 @@ Buka http://localhost:8000 di browser.
 | Role | Email | Password |
 |---|---|---|
 | Admin | coldncoderadmin@gmail.com | sihitam2901 |
-| User | coldncoderuser@gmail.com | sihitam2901 |
+| User | leins2901@gmail.com | sihitam2901 |
 
 ---
 
@@ -127,7 +127,7 @@ Buka http://localhost:8000 di browser.
 ### 8. Export Laporan
 
 **Hasil Export PDF**
-<img width="1920" height="1080" alt="Hasil PDF" src="masukkan-link-gambar-pdf-anda-disini" />
+<img width="1917" height="1017" alt="image" src="https://github.com/user-attachments/assets/e564cccf-01d4-48cf-9636-374a3acc6b45" />
 
 ---
 
