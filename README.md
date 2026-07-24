@@ -105,7 +105,10 @@ Buka http://localhost:8000 di browser.
 <img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/09e2be19-e74d-456b-8d08-5a0c6c506bc0" />
 
 **Daftar & Edit Barang**
+**Admin**
 <img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/5ba67463-b6ca-40c9-be56-fe3289e7f620" />
+**User**
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/72900573-b977-4f6b-ba94-c82d401dd4ba" />
 
 ### 4. Manajemen Transaksi (Stok)
 
