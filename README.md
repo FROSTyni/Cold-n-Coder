@@ -87,12 +87,17 @@ Buka http://localhost:8000 di browser.
 
 **Halaman Login & Register**
 <img width="1920" height="1020" alt="Cuplikan layar 2026-07-24 112258" src="https://github.com/user-attachments/assets/93f6db3d-b483-4714-bcb1-f4a25166e9ee" />
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/e23a7ae6-d058-4e6b-ba27-bf53816fb1be" />
+
 
 **Verifikasi Email**
 <img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/f43e6fea-6104-474c-bd57-57436794aac9" />
 
 ### 2. Dashboard Real-Time
+**Admin**
 <img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/431033ae-d2ed-4ad1-83bb-67b351f103dd" />
+**User**
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/e4fc26ad-1d4a-4aca-80a0-de410cf276c5" />
 
 ### 3. CRUD Barang & Kategori
 
