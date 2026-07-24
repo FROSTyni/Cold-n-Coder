@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Item;
+use App\Models\Transaction; 
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
-use Barryvdh\DomPDF\Facade\Pdf; // Tambahkan ini untuk memanggil fungsi PDF
+use App\Models\Item;
 
 class ExportController extends Controller
 {
@@ -13,13 +14,17 @@ class ExportController extends Controller
         if (auth()->user()->role !== 'admin') {
         abort(403, 'Akses Ditolak! Hanya Admin yang boleh mengakses laporan.');
     }
-        // 1. Ambil semua data barang beserta kategorinya
-        $items = Item::with('category')->get();
+    // 1. Ambil data total stok barang saat ini
+    $barang = Item::all();
+       // Ambil data transaksi beserta nama barangnya, diurutkan dari yang terbaru (descending)
+    $transaksi = Transaction::with('item')->orderBy('created_at', 'desc')->get();
 
-        // 2. Kirim data tersebut ke sebuah fail tampilan khusus PDF
-        $pdf = Pdf::loadView('items.pdf', compact('items'));
+    // 3. Kirim KEDUA variabel tersebut ke file tampilan laporan
+    $pdf = Pdf::loadView('items.pdf', [
+        'barang' => $barang,
+        'transaksi' => $transaksi
+    ]);
 
-        // 3. Unduh failnya dengan nama "Laporan_Inventaris.pdf"
-        return $pdf->download('Laporan_Inventaris.pdf');
+    return $pdf->download('Laporan_Riwayat_Stok_Detail.pdf');
     }
 }
