@@ -1,58 +1,149 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Cold-n-Coder — Sistem Informasi Inventaris Barang
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web manajemen inventaris untuk bisnis, dibangun sebagai proyek Ujian Akhir Semester mata kuliah Pemrograman Web Lanjut. Aplikasi ini membantu mencatat data produk, memantau pergerakan stok masuk/keluar, serta menghasilkan laporan inventori secara otomatis.
 
-## About Laravel
+**Nama:** Daniel El Hakim
+**NIM:** 230170190
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Fitur Utama
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Autentikasi**: Login & Register dengan verifikasi email (Laravel Breeze)
+- **CRUD Barang & Kategori**: kelola data barang lengkap dengan sistem keamanan relasi kategori
+- **Manajemen Stok Otomatis**: pencatatan barang masuk/keluar yang otomatis menambah/memotong stok utama
+- **Role & Hak Akses**: Admin (akses penuh) dan User/Karyawan (akses transaksi/stok saja)
+- **Dashboard Analitik**: ringkasan total barang, peringatan stok menipis (<10), dan jumlah transaksi hari ini
+- **Export Laporan**: pencetakan laporan data inventaris dalam format PDF (Eksklusif Admin)
+- **REST API**: endpoint untuk mengambil data barang dan data login dalam format JSON, teruji di Postman
+- **Responsive Design**: tampilan menyesuaikan desktop maupun mobile secara otomatis
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Teknologi yang Digunakan
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Laravel 11 (PHP 8.x)
+- Laravel Breeze (Autentikasi)
+- MySQL
+- Tailwind CSS
+- barryvdh/laravel-dompdf (Export PDF)
+- Laragon / XAMPP (local development environment)
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+## Cara Instalasi & Menjalankan
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### Prasyarat
+- PHP >= 8.1
+- Composer
+- Node.js & NPM
+- MySQL
 
-```bash
-composer require laravel/boost --dev
+### Langkah instalasi
 
-php artisan boost:install
-```
+1. Clone repository
+git clone https://github.com/FROSTyni/Cold-n-Coder.git
+cd Cold-n-Coder
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+2. Install dependency PHP & JavaScript
+composer install
+npm install
 
-## Contributing
+3. Salin file environment
+cp .env.example .env
+php artisan key:generate
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+4. Buat database MySQL (contoh: cold_n_coder_db), lalu sesuaikan .env
+DB_DATABASE=cold_n_coder_db
+DB_USERNAME=root
+DB_PASSWORD=
+Serta atur MAIL_MAILER untuk SMTP Gmail (App Password), jika ingin mengetest fitur verifikasi via Gmail.(membutuhkan App Password dari google) saya sarankan cukup gunakan email demo yang sudah di verifikasi.
 
-## Code of Conduct
+5. Jalankan migrasi 
+php artisan migrate
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+6. Compile asset frontend
+npm run build
 
-## Security Vulnerabilities
+7. Jalankan server
+php artisan serve
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Buka http://localhost:8000 di browser.
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Akun Demo
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | coldncoderadmin@gmail.com | sihitam2901 |
+| User | coldncoderuser@gmail.com | sihitam2901 |
+
+---
+
+## Dokumentasi Screenshot
+
+### 1. Autentikasi
+
+**Halaman Login & Register**
+<img width="1920" height="1020" alt="Cuplikan layar 2026-07-24 112258" src="https://github.com/user-attachments/assets/93f6db3d-b483-4714-bcb1-f4a25166e9ee" />
+
+**Verifikasi Email**
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/f43e6fea-6104-474c-bd57-57436794aac9" />
+
+### 2. Dashboard Real-Time
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/431033ae-d2ed-4ad1-83bb-67b351f103dd" />
+
+### 3. CRUD Barang & Kategori
+
+**Daftar Kategori**
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/09e2be19-e74d-456b-8d08-5a0c6c506bc0" />
+
+**Daftar & Edit Barang**
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/5ba67463-b6ca-40c9-be56-fe3289e7f620" />
+
+### 4. Manajemen Transaksi (Stok)
+
+**Input Barang Masuk/Keluar & Riwayat**
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/e2c83b54-ccb9-4dbf-ad3a-d1450b647880" />
+
+### 5. Kelola Pengguna (User Management)
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/a959a2a6-df99-486f-8cfa-4f1fbf2118fa" />
+
+### 6. REST API — Pengujian Postman
+
+**GET Data Barang (JSON)**
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/a278813a-0031-4b52-8d4f-f07d14364418" />
+
+**POST Data Login (JSON)**
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/f6875752-2427-4f6a-95b4-b130b101f6ab" />
+
+### 7. Responsive Design
+
+**Tampilan Desktop & Mobile**
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/34e11e90-e9c1-46b8-bdf2-af90e30a6f1a" />
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/6f934fc4-3df7-4ee3-92db-4c48e523b710" />
+
+### 8. Export Laporan
+
+**Hasil Export PDF**
+<img width="1920" height="1080" alt="Hasil PDF" src="masukkan-link-gambar-pdf-anda-disini" />
+
+---
+
+## Struktur Role & Hak Akses
+
+| Fitur | Admin | User |
+|---|---|---|
+| Dashboard | Ya | Ya |
+| Manajemen Transaksi (Stok) | Ya | Ya |
+| CRUD Barang | Ya | Tidak |
+| CRUD Kategori | Ya | Tidak |
+| Kelola Pengguna (Ubah Role) | Ya | Tidak |
+| Export Laporan PDF | Ya | Tidak |
+
+---
+
+## Catatan
+
+Proyek ini dibuat secara khusus untuk memenuhi Tugas Akhir / UAS mata kuliah Pemrograman Web Lanjut.
