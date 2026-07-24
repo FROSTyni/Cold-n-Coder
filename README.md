@@ -157,4 +157,39 @@ Buka http://localhost:8000 di browser.
 
 ## Catatan
 
+## 🛠️ Troubleshooting (Penyelesaian Masalah)
+
+Jika Anda mengalami kendala saat pertama kali menjalankan aplikasi inventaris ini di komputer lokal, berikut adalah beberapa solusi cepat untuk masalah yang paling sering terjadi:
+
+**1. Tampilan Web Berantakan / Gaya Tailwind CSS Tidak Memuat**
+Jika halaman terlihat berantakan, polos, atau fitur *Dark Mode* tidak berfungsi, kemungkinan besar *server* Vite untuk Tailwind belum berjalan. Buka jendela terminal baru di proyek Anda, lalu jalankan:
+> `npm install` (Jika baru pertama kali melakukan *clone*)
+> `npm run dev`
+*(Catatan: Biarkan terminal yang menjalankan `npm run dev` ini tetap terbuka dan menyala selama Anda membuka aplikasi).*
+
+**2. Tautan Verifikasi Email / Lupa Password Tidak Terkirim**
+Secara bawaan, Laravel membutuhkan *server* email untuk mengirim tautan. Jika Anda menjalankan aplikasi ini di *localhost*, Anda memiliki tiga opsi penyelesaian:
+*   **Opsi A (Tanpa Kirim Email Asli):** Ubah pengaturan di fail `.env` menjadi `MAIL_MAILER=log`. Tautan verifikasi tidak akan dikirim ke email, melainkan akan dicetak di dalam fail `storage/logs/laravel.log`.
+*   **Opsi B (Gunakan SMTP Gmail Asli):** Jika Anda ingin mengirim email sungguhan, Anda harus menggunakan **Google App Password**. Atur fail `.env` Anda seperti ini:
+    ```env
+    MAIL_MAILER=smtp
+    MAIL_HOST=smtp.gmail.com
+    MAIL_PORT=587 
+    MAIL_USERNAME=email_anda@gmail.com
+    MAIL_PASSWORD=16_digit_app_password_anda_tanpa_spasi
+    MAIL_ENCRYPTION=tls
+    MAIL_FROM_ADDRESS=email_anda@gmail.com
+    ```
+    *(Jika Port `587` diblokir oleh provider internet (ISP), ubah menjadi `MAIL_PORT=465` dan `MAIL_ENCRYPTION=ssl`).*
+    Setelah mengubah `.env`, wajib jalankan terminal: `php artisan config:clear`
+*   **Opsi C (Solusi Blokir ISP Agresif dengan Cloudflare WARP):** Jika Anda sudah mengikuti Opsi B namun proses pengiriman email lambat (lalu *timeout* / *error*), kemungkinan besar ISP Anda memblokir lalu lintas SMTP secara paksa. Unduh dan aktifkan aplikasi **Cloudflare WARP (1.1.1.1)** di komputer Anda. Ini akan mengenkripsi jaringan lokal Anda dan terbukti sangat ampuh menembus pemblokiran *port* saat pengembangan lokal.
+
+**3. Error Database "Base table or view not found"**
+Jika Anda mendapatkan *error* merah ini saat mencoba *login* atau membuka halaman, itu artinya tabel *database* Anda masih kosong. Pastikan Anda sudah membuat *database* yang namanya sesuai dengan `DB_DATABASE` di fail `.env`, lalu jalankan:
+> `php artisan migrate`
+
+**4. Tampilan Halaman Tidak Berubah Setelah Kode Diedit**
+Sistem *cache* bawaan Laravel sering kali menahan tampilan (HTML/Blade) versi lama untuk mempercepat pemuatan web. Untuk memaksa Laravel membaca ulang kode terbaru Anda, jalankan perintah ini di terminal:
+> `php artisan view:clear`
+
 Proyek ini dibuat secara khusus untuk memenuhi Tugas Akhir / UAS mata kuliah Pemrograman Web Lanjut.
