@@ -86,7 +86,7 @@ Buka http://localhost:8000 di browser.
 ### 1. Autentikasi
 
 **Halaman Login & Register**
-<img width="1920" height="1020" alt="Cuplikan layar 2026-07-24 112258" src="https://github.com/user-attachments/assets/93f6db3d-b483-4714-bcb1-f4a25166e9ee" />
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/0211c964-b921-4154-8894-b63381a6d0ca" />
 <img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/e23a7ae6-d058-4e6b-ba27-bf53816fb1be" />
 
 
@@ -97,7 +97,7 @@ Buka http://localhost:8000 di browser.
 **Admin**
 <img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/431033ae-d2ed-4ad1-83bb-67b351f103dd" />
 **User**
-<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/e4fc26ad-1d4a-4aca-80a0-de410cf276c5" />
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/4f5b4ca1-9ade-456c-8a78-38eea6a66bac" />
 
 ### 3. CRUD Barang & Kategori
 
@@ -110,7 +110,10 @@ Buka http://localhost:8000 di browser.
 ### 4. Manajemen Transaksi (Stok)
 
 **Input Barang Masuk/Keluar & Riwayat**
+**Admin**
 <img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/e2c83b54-ccb9-4dbf-ad3a-d1450b647880" />
+**User**
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/ad7a46ce-f031-4ecb-b35f-9f979f31f672" />
 
 ### 5. Kelola Pengguna (User Management)
 <img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/a959a2a6-df99-486f-8cfa-4f1fbf2118fa" />
